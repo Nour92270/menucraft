@@ -154,7 +154,25 @@ button {
           <option value="Dessert">Dessert</option>
           <option value="Boisson">Boisson</option>
         </select>
-        <input id="allergens" class="full" placeholder="Allergènes (ex : gluten, lait, œufs)">
+       <fieldset class="full" id="allergenField">
+  <legend>Allergènes présents dans le plat</legend>
+  <div class="allergen-grid">
+    <label><input type="checkbox" name="allergen" value="Gluten"> Céréales contenant du gluten</label>
+    <label><input type="checkbox" name="allergen" value="Crustacés"> Crustacés</label>
+    <label><input type="checkbox" name="allergen" value="Œufs"> Œufs</label>
+    <label><input type="checkbox" name="allergen" value="Poissons"> Poissons</label>
+    <label><input type="checkbox" name="allergen" value="Arachides"> Arachides</label>
+    <label><input type="checkbox" name="allergen" value="Soja"> Soja</label>
+    <label><input type="checkbox" name="allergen" value="Lait"> Lait</label>
+    <label><input type="checkbox" name="allergen" value="Fruits à coque"> Fruits à coque</label>
+    <label><input type="checkbox" name="allergen" value="Céleri"> Céleri</label>
+    <label><input type="checkbox" name="allergen" value="Moutarde"> Moutarde</label>
+    <label><input type="checkbox" name="allergen" value="Sésame"> Graines de sésame</label>
+    <label><input type="checkbox" name="allergen" value="Sulfites"> Dioxyde de soufre et sulfites</label>
+    <label><input type="checkbox" name="allergen" value="Lupin"> Lupin</label>
+    <label><input type="checkbox" name="allergen" value="Mollusques"> Mollusques</label>
+  </div>
+</fieldset>
       </div>
       <button class="primary" type="submit" id="submitBtn">Ajouter le plat</button>
       <button class="secondary hidden" type="button" id="cancelBtn" onclick="newDish()">Annuler</button>

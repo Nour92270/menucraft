@@ -1,168 +1,335 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MenuCraft — Restaurant Menu Manager</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f6f2;
-      color: #252820;
-    }
-    header {
-      background: #202b25;
-      color: white;
-      padding: 28px 8%;
-    }
-    header h1 { margin: 0; font-size: 30px; }
-    header p { color: #c9d2ca; }
-    main {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    .panel {
-      background: white;
-      padding: 25px;
-      border-radius: 14px;
-      margin-bottom: 25px;
-      box-shadow: 0 3px 15px #0000000a;
-    }
-    input, select, button {
-      padding: 12px;
-      border: 1px solid #ddd;
-      border-radius: 7px;
-      margin: 5px 0;
-      font: inherit;
-    }
-    input { width: 100%; }
-    button {
-      background: #344d3c;
-      color: white;
-      cursor: pointer;
-      border: none;
-    }
-    button:hover { background: #25392c; }
-    .dish {
-      border-bottom: 1px solid #eee;
-      padding: 15px 0;
-    }
-    .allergens { color: #98733e; font-size: 13px; }
-    .price { font-weight: bold; }
-    .remove {
-      background: #a33b35;
-      margin-left: 10px;
-    }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 15px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MenuCraft — Gestion de restaurant</title>
+<style>
+:root {
+  --green:#20392e;
+  --green2:#345644;
+  --cream:#f6f5ef;
+  --white:#fff;
+  --muted:#858b82;
+  --border:#e9e9e1;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:#26352c;
+  font-family:Inter,Arial,sans-serif;
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:28px 7%;
+}
+.brand {font-size:27px;font-weight:800;letter-spacing:-1px}
+header p {color:#c6d3c9;margin:8px 0 0}
+main {max-width:1100px;margin:40px auto;padding:0 22px}
+.top {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+  margin-bottom:25px;
+}
+h2 {margin-top:0;font-size:21px}
+.muted {color:var(--muted);font-size:14px}
+.stats {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-bottom:25px;
+}
+.stat,.panel {
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:22px;
+}
+.stat strong {display:block;font-size:27px;margin-top:8px}
+.panel {margin-bottom:22px}
+input,select {
+  width:100%;padding:13px;border:1px solid var(--border);
+  border-radius:8px;background:#fff;font:inherit;
+  color:#26352c;outline-color:var(--green2);
+}
+form .fields {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-bottom:13px;
+}
+.full {grid-column:1/-1}
+button {
+  cursor:pointer;border:0;border-radius:8px;
+  padding:11px 16px;font-weight:600;
+  font-size:14px;
+}
+.primary {background:var(--green);color:white}
+.primary:hover {background:var(--green2)}
+.secondary {background:#edf1ed;color:var(--green)}
+.danger {background:#f9e9e7;color:#a13d34}
+.toolbar {
+  display:flex;gap:12px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.toolbar input {flex:1;min-width:190px}
+.toolbar select {width:auto;min-width:160px}
+.grid {
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.dish {
+  border:1px solid var(--border);
+  border-radius:12px;padding:19px;
+  background:#fff;
+}
+.dish-top {
+  display:flex;justify-content:space-between;gap:10px;
+}
+.dish h3 {margin:0 0 7px;font-size:17px}
+.price {font-weight:800;color:var(--green);white-space:nowrap}
+.description {color:var(--muted);font-size:14px;line-height:1.5}
+.category {
+  display:inline-block;background:#edf2ed;
+  color:var(--green);padding:5px 9px;
+  border-radius:20px;font-size:12px;margin-top:10px;
+}
+.allergens {font-size:12px;color:#987044;margin-top:12px}
+.actions {display:flex;gap:8px;margin-top:16px}
+.actions button {flex:1}
+.empty {
+  text-align:center;padding:35px;color:var(--muted);
+  grid-column:1/-1;
+}
+.hidden {display:none!important}
+#formTitle {margin-bottom:18px}
+.notice {font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:650px) {
+  main {margin:24px auto}
+  .stats {grid-template-columns:1fr}
+  .grid {grid-template-columns:1fr}
+  form .fields {grid-template-columns:1fr}
+  .full {grid-column:auto}
+}
+</style>
 </head>
 <body>
-  <header>
-    <h1>MenuCraft</h1>
-    <p>Smart restaurant menu and allergen management</p>
-  </header>
 
-  <main>
-    <section class="panel">
-      <h2>Add a new dish</h2>
-      <form id="dishForm">
-        <input id="name" placeholder="Dish name" required>
-        <input id="description" placeholder="Description">
-        <input id="price" type="number" step="0.01"
-          min="0" placeholder="Price (€)" required>
+<header>
+  <div class="brand">MenuCraft.</div>
+  <p>Votre carte, votre restaurant, votre gestion.</p>
+</header>
+
+<main>
+  <div class="top">
+    <div>
+      <h2>Tableau de bord</h2>
+      <div class="muted">Gérez votre carte simplement.</div>
+    </div>
+    <button class="primary" onclick="newDish()">+ Nouveau plat</button>
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <span class="muted">Total des plats</span>
+      <strong id="total">0</strong>
+    </div>
+    <div class="stat">
+      <span class="muted">Catégories</span>
+      <strong id="categories">0</strong>
+    </div>
+    <div class="stat">
+      <span class="muted">Prix moyen</span>
+      <strong id="average">0 €</strong>
+    </div>
+  </section>
+
+  <section class="panel" id="editor">
+    <h2 id="formTitle">Ajouter un plat</h2>
+    <form id="dishForm">
+      <div class="fields">
+        <input id="name" class="full" placeholder="Nom du plat" required maxlength="80">
+        <input id="description" class="full" placeholder="Description du plat" maxlength="250">
+        <input id="price" type="number" placeholder="Prix (€)" min="0" max="99999" step="0.01" required>
         <select id="category">
-          <option>Starter</option>
-          <option>Main course</option>
-          <option>Dessert</option>
-          <option>Drink</option>
+          <option value="Entrée">Entrée</option>
+          <option value="Plat">Plat</option>
+          <option value="Dessert">Dessert</option>
+          <option value="Boisson">Boisson</option>
         </select>
-        <input id="allergens"
-          placeholder="Allergens (e.g. milk, gluten, eggs)">
-        <button type="submit">Add dish</button>
-      </form>
-    </section>
+        <input id="allergens" class="full" placeholder="Allergènes (ex : gluten, lait, œufs)">
+      </div>
+      <button class="primary" type="submit" id="submitBtn">Ajouter le plat</button>
+      <button class="secondary hidden" type="button" id="cancelBtn" onclick="newDish()">Annuler</button>
+      <p class="notice">Les données sont enregistrées dans le navigateur utilisé.</p>
+    </form>
+  </section>
 
-    <section class="panel">
-      <h2>Restaurant menu</h2>
-      <div id="menu" class="menu-grid"></div>
-      <p id="empty">No dishes yet. Add your first dish!</p>
-    </section>
-  </main>
+  <section class="panel">
+    <h2>Votre carte</h2>
+    <div class="toolbar">
+      <input id="search" placeholder="Rechercher un plat..." oninput="render()">
+      <select id="filter" onchange="render()">
+        <option value="">Toutes les catégories</option>
+        <option>Entrée</option>
+        <option>Plat</option>
+        <option>Dessert</option>
+        <option>Boisson</option>
+      </select>
+    </div>
+    <div class="grid" id="menu"></div>
+  </section>
+</main>
 
-  <script>
-    const form = document.getElementById("dishForm");
-    const menu = document.getElementById("menu");
-    const empty = document.getElementById("empty");
+<script>
+const $ = id => document.getElementById(id);
+let dishes = [];
+let editingId = null;
 
-    let dishes = JSON.parse(localStorage.getItem("dishes") || "[]");
+try {
+  dishes = JSON.parse(localStorage.getItem("menucraft-dishes") || "[]");
+  if (!Array.isArray(dishes)) dishes = [];
+} catch {
+  dishes = [];
+}
 
-    function renderMenu() {
-      menu.innerHTML = "";
-      empty.style.display = dishes.length ? "none" : "block";
+function save() {
+  localStorage.setItem("menucraft-dishes", JSON.stringify(dishes));
+  render();
+}
 
-      dishes.forEach((dish, index) => {
-        const card = document.createElement("article");
-        card.className = "dish";
+function newDish() {
+  editingId = null;
+  $("dishForm").reset();
+  $("formTitle").textContent = "Ajouter un plat";
+  $("submitBtn").textContent = "Ajouter le plat";
+  $("cancelBtn").classList.add("hidden");
+  $("editor").scrollIntoView({behavior:"smooth"});
+}
 
-        const title = document.createElement("h3");
-        title.textContent = dish.name;
+$("dishForm").addEventListener("submit", event => {
+  event.preventDefault();
 
-        const description = document.createElement("p");
-        description.textContent = dish.description;
+  const dish = {
+    id: editingId || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
+    name: $("name").value.trim(),
+    description: $("description").value.trim(),
+    price: Number($("price").value),
+    category: $("category").value,
+    allergens: $("allergens").value.trim()
+  };
 
-        const category = document.createElement("small");
-        category.textContent = dish.category;
+  if (!dish.name || !Number.isFinite(dish.price) || dish.price < 0) return;
 
-        const price = document.createElement("p");
-        price.className = "price";
-        price.textContent = Number(dish.price).toFixed(2) + " €";
+  if (editingId) {
+    dishes = dishes.map(item => item.id === editingId ? dish : item);
+  } else {
+    dishes.push(dish);
+  }
 
-        const allergens = document.createElement("p");
-        allergens.className = "allergens";
-        allergens.textContent = "Allergens: " + (dish.allergens || "Not specified");
+  save();
+  newDish();
+});
 
-        const remove = document.createElement("button");
-        remove.className = "remove";
-        remove.textContent = "Delete";
-        remove.addEventListener("click", () => {
-          dishes.splice(index, 1);
-          save();
-        });
+function editDish(id) {
+  const dish = dishes.find(item => item.id === id);
+  if (!dish) return;
 
-        card.append(title, description, category, price, allergens, remove);
-        menu.appendChild(card);
-      });
-    }
+  editingId = id;
+  $("name").value = dish.name;
+  $("description").value = dish.description;
+  $("price").value = dish.price;
+  $("category").value = dish.category;
+  $("allergens").value = dish.allergens;
 
-    function save() {
-      localStorage.setItem("dishes", JSON.stringify(dishes));
-      renderMenu();
-    }
+  $("formTitle").textContent = "Modifier le plat";
+  $("submitBtn").textContent = "Enregistrer les modifications";
+  $("cancelBtn").classList.remove("hidden");
+  $("editor").scrollIntoView({behavior:"smooth"});
+}
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
+function deleteDish(id) {
+  if (!confirm("Voulez-vous vraiment supprimer ce plat ?")) return;
+  dishes = dishes.filter(item => item.id !== id);
+  if (editingId === id) newDish();
+  save();
+}
 
-      dishes.push({
-        name: document.getElementById("name").value,
-        description: document.getElementById("description").value,
-        price: document.getElementById("price").value,
-        category: document.getElementById("category").value,
-        allergens: document.getElementById("allergens").value
-      });
+function render() {
+  $("total").textContent = dishes.length;
+  $("categories").textContent = new Set(dishes.map(d => d.category)).size;
 
-      save();
-      form.reset();
-    });
+  const average = dishes.length
+    ? dishes.reduce((sum,d) => sum + Number(d.price),0) / dishes.length
+    : 0;
+  $("average").textContent = average.toFixed(2) + " €";
 
-    renderMenu();
-  </script>
+  const query = $("search").value.toLowerCase();
+  const filter = $("filter").value;
+
+  const visible = dishes.filter(d =>
+    (d.name + " " + d.description).toLowerCase().includes(query) &&
+    (!filter || d.category === filter)
+  );
+
+  const menu = $("menu");
+  menu.replaceChildren();
+
+  if (!visible.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = dishes.length
+      ? "Aucun plat ne correspond à votre recherche."
+      : "Votre carte est vide. Ajoutez votre premier plat !";
+    menu.appendChild(empty);
+    return;
+  }
+
+  visible.forEach(dish => {
+    const card = document.createElement("article");
+    card.className = "dish";
+
+    const top = document.createElement("div");
+    top.className = "dish-top";
+
+    const heading = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = dish.name;
+    const description = document.createElement("p");
+    description.className = "description";
+    description.textContent = dish.description || "Aucune description";
+    heading.append(title, description);
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = Number(dish.price).toFixed(2) + " €";
+    top.append(heading, price);
+
+    const category = document.createElement("span");
+    category.className = "category";
+    category.textContent = dish.category;
+
+    const allergens = document.createElement("p");
+    allergens.className = "allergens";
+    allergens.textContent = "Allergènes : " + (dish.allergens || "Non renseignés");
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "secondary";
+    edit.textContent = "Modifier";
+    edit.addEventListener("click", () => editDish(dish.id));
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Supprimer";
+    remove.addEventListener("click", () => deleteDish(dish.id));
+
+    actions.append(edit, remove);
+    card.append(top, category, allergens, actions);
+    menu.appendChild(card);
+  });
+}
+
+render();
+</script>
 </body>
 </html>
